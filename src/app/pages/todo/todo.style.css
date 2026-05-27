@@ -1,0 +1,225 @@
+:root {
+  --todo-bg: #0f172a;
+  --todo-card: #1e293b;
+  --todo-primary: #38bdf8;
+  --todo-secondary: #94a3b8;
+  --todo-text: #f8fafc;
+  --todo-accent: #f472b6;
+  --todo-border: #334155;
+  --todo-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+}
+
+.todo-wrapper {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--todo-text);
+}
+
+.todo-card {
+  background: var(--todo-card);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--todo-shadow);
+  border: 1px solid var(--todo-border);
+  transition: transform 0.3s ease;
+}
+
+.todo-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.todo-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, var(--todo-primary), var(--todo-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  margin-bottom: 8px;
+}
+
+.todo-header p {
+  color: var(--todo-secondary);
+}
+
+.todo-form-container {
+  margin-bottom: 40px;
+}
+
+.form-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.todo-input {
+  flex: 1;
+  background: var(--todo-bg);
+  border: 1px solid var(--todo-border);
+  border-radius: 12px;
+  padding: 14px 20px;
+  color: var(--todo-text);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.todo-input:focus {
+  outline: none;
+  border-color: var(--todo-primary);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.1);
+}
+
+.todo-btn {
+  background: var(--todo-primary);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.todo-btn:active {
+  transform: translateY(0);
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  background: var(--todo-bg);
+  border: 1px solid var(--todo-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item:hover {
+  border-color: var(--todo-primary);
+  transform: scale(1.01);
+}
+
+.todo-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.todo-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: var(--todo-secondary);
+}
+
+.action-btn.edit:hover {
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--todo-primary);
+}
+
+.action-btn.delete:hover {
+  background: rgba(244, 114, 182, 0.1);
+  color: var(--todo-accent);
+}
+
+.checkbox-container {
+  display: block;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 24px;
+  width: 24px;
+  background-color: var(--todo-card);
+  border: 2px solid var(--todo-border);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+  border-color: var(--todo-primary);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background-color: var(--todo-primary);
+  border-color: var(--todo-primary);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.checkbox-container .checkmark:after {
+  left: 8px;
+  top: 4px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.completed-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
